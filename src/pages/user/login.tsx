@@ -1,6 +1,6 @@
     import React, { useState } from 'react';
     import { useNavigate } from 'react-router-dom';
-    import { loginUser } from '../../services/coreService'; // Import the service
+    import { loginUser } from '../../services/coreService';
     import '../../assets/styles/LoginPage.scss';
 
     const LoginPage: React.FC = () => {
