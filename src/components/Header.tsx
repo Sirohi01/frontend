@@ -1,5 +1,6 @@
     import React from 'react';
     import '../assets/styles/Header.scss';
+    import logo from '../assets/images/logo.png'
 
     interface HeaderProps {
     sidebarOpen: boolean;
@@ -7,23 +8,23 @@
     onLogout: () => void;
     }
 
-    const Header: React.FC<HeaderProps> = ({ sidebarOpen, setSidebarOpen, onLogout }) => {
+    const Header: React.FC<HeaderProps> = ({  onLogout }) => {
     return (
         <header className="dashboard-header">
         <div className="header-left">
-            <button 
+            {/* <button 
             className="menu-toggle"
             onClick={() => setSidebarOpen(!sidebarOpen)}
             aria-label="Toggle menu"
             >
             <span className={`hamburger ${sidebarOpen ? 'active' : ''}`}></span>
-            </button>
+            </button> */}
             <div className="store-brand">
             <div className="store-logo">
-                <span>PK</span>
+                <img src={logo} alt="logo" />
             </div>
             <div className="store-info">
-                <h1>Pramod Kirana Store</h1>
+                <h1>Pramod Store</h1>
                 <p>Since 1995</p>
             </div>
             </div>

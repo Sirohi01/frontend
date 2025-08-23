@@ -1,11 +1,12 @@
-    // Variables
-    $primary-color: #2563eb;       
-    $secondary-color: #3b82f6;      
-    $accent-color: #f59e0b;         
-    $background-color: #f8fafc;     
-    $text-color: #1e293b;       
+    // Variables - Improved Color Scheme
+    $primary-color: #f8d65c;
+    $secondary-color: #e0e7ff;
+    $accent-color: #f59e0b;
+    $background-color: #f8fafc;
+    $text-color: #4cdcb8;
     $border-radius: 8px;
     $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
     // Mixins
     @mixin flex-center {
     display: flex;
@@ -116,7 +117,7 @@
             h3 {
             margin: 0;
             font-size: 1.8rem;
-            color: $text-color;
+            color: orange;
             font-weight: 700;
             line-height: 1.2;
             }
@@ -134,7 +135,7 @@
         text-align: right;
         
         .trend-up {
-            color: #4caf50;
+            color: #10b981;
             font-weight: 600;
             font-size: 0.9rem;
             display: inline-flex;
@@ -148,7 +149,7 @@
         }
         
         .trend-down {
-            color: #f44336;
+            color: #ef4444;
             font-weight: 600;
             font-size: 0.9rem;
             display: inline-flex;
@@ -164,23 +165,23 @@
         
         // Different colors for each card
         &.revenue .stat-icon {
-        background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
-        color: #2e7d32;
+        background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+        color: #0ea5e9;
         }
         
         &.orders .stat-icon {
-        background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-        color: #1565c0;
+        background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+        color: #6366f1;
         }
         
         &.inventory .stat-icon {
-        background: linear-gradient(135deg, #fff3e0, #ffcc02);
-        color: #ef6c00;
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        color: #f59e0b;
         }
         
         &.customers .stat-icon {
-        background: linear-gradient(135deg, #f3e5f5, #e1bee7);
-        color: #7b1fa2;
+        background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+        color: #8b5cf6;
         }
     }
     }
@@ -208,7 +209,7 @@
     
     h3 {
         margin: 0;
-        color: $text-color;
+        color: orange;
         font-size: 1.3rem;
         font-weight: 600;
     }
@@ -292,18 +293,18 @@
             letter-spacing: 0.5px;
             
             &.delivered {
-            background-color: #e8f5e9;
-            color: #2e7d32;
+            background-color: #d1fae5;
+            color: #065f46;
             }
             
             &.processing {
-            background-color: #fff3e0;
-            color: #f57c00;
+            background-color: #fef3c7;
+            color: #92400e;
             }
             
             &.pending {
-            background-color: #ffebee;
-            color: #f44336;
+            background-color: #fee2e2;
+            color: #b91c1c;
             }
         }
         }
@@ -324,7 +325,7 @@
         justify-content: center;
         gap: 10px;
         padding: 20px 15px;
-        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        background: linear-gradient(135deg, #f8fafc, #e9ecef);
         border: 2px solid transparent;
         border-radius: 12px;
         cursor: pointer;
@@ -393,7 +394,7 @@
         }
         
         &:hover {
-            background-color: rgba(#f44336, 0.02);
+            background-color: rgba(#ef4444, 0.02);
             padding-left: 10px;
             padding-right: 10px;
             margin: 0 -10px;
@@ -413,7 +414,7 @@
             }
             
             .stock-level {
-            color: #f44336;
+            color: #ef4444;
             font-weight: 600;
             font-size: 0.8rem;
             text-transform: uppercase;
@@ -466,7 +467,7 @@
         
         h3 {
         margin: 0 0 15px 0;
-        color: $text-color;
+        color: orange;
         font-size: 1.5rem;
         }
         

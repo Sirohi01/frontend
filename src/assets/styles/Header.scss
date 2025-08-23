@@ -1,11 +1,11 @@
-    // Variables
-    $primary-color: #2e7d32;
-    $secondary-color: #4caf50;
-    $background-color: #f8f9fa;
-    $text-color: #333;
+
+    $primary-color: #2563eb;
+    $secondary-color: #3b82f6;
+    $background-color: #46dcfa;
+    $text-color: #658fd2;
     $header-height: 70px;
     $border-radius: 8px;
-    $box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    $box-shadow: 0 4px 12px rgba(241, 193, 193, 0.08);
 
     // Mixins
     @mixin flex-center {
@@ -86,7 +86,7 @@
         }
 
         &:hover {
-            background-color: lighten($primary-color, 55%);
+            background-color: rgba($primary-color, 0.1);
             transform: scale(1.05);
         }
 
@@ -104,13 +104,16 @@
             width: 45px;
             height: 45px;
             border-radius: 50%;
+            overflow: hidden;
             background: linear-gradient(135deg, $primary-color, $secondary-color);
-            color: white;
-            @include flex-center;
-            font-weight: bold;
-            font-size: 18px;
             box-shadow: 0 2px 8px rgba($primary-color, 0.3);
             transition: transform 0.3s ease;
+            
+            img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            }
 
             &:hover {
             transform: rotate(5deg) scale(1.05);
@@ -143,7 +146,7 @@
         
         .search-bar {
         display: flex;
-        background: #f0f2f5;
+        background: #46dcfa;
         border-radius: 25px;
         overflow: hidden;
         box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
@@ -204,7 +207,7 @@
             position: absolute;
             top: 6px;
             right: 6px;
-            background-color: #f44336;
+            background-color: #ef4444;
             color: white;
             font-size: 0.7rem;
             width: 18px;
@@ -270,7 +273,7 @@
         }
         
         .logout-btn {
-        background-color: #f44336;
+        background-color: #ef4444;
         color: white;
         border: none;
         padding: 10px 18px;
@@ -289,9 +292,9 @@
         }
 
         &:hover {
-            background-color: darken(#f44336, 10%);
+            background-color: darken(#ef4444, 10%);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(#f44336, 0.3);
+            box-shadow: 0 4px 12px rgba(#ef4444, 0.3);
         }
 
         &:active {
@@ -330,7 +333,6 @@
             .store-logo {
             width: 40px;
             height: 40px;
-            font-size: 16px;
             }
             
             .store-info {
@@ -383,7 +385,6 @@
             .store-logo {
             width: 36px;
             height: 36px;
-            font-size: 14px;
             }
             
             .store-info {

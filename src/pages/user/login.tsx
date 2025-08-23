@@ -1,19 +1,23 @@
-    import React, { useState } from 'react';
-    import { useNavigate } from 'react-router-dom';
-    import { loginUser } from '../../services/coreService';
-    import '../../assets/styles/LoginPage.scss';
 
-    const LoginPage: React.FC = () => {
+
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { loginUser } from '../../services/coreService';
+import '../../assets/styles/LoginPage.scss';
+
+const LoginPage: React.FC = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [rememberMe, setRememberMe] = useState(false);
-    const [showPassword, setShowPassword] = useState(false);
+    //const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setError('');
+        setIsLoading(true);
 
         try {
         await loginUser({ email: username, password });
@@ -22,6 +26,8 @@
         } catch (err) {
         setError('Failed to login. Please check your credentials.');
         console.error('Login error:', err);
+        } finally {
+        setIsLoading(false);
         }
     };
 
@@ -41,7 +47,13 @@
             </div>
 
             <form onSubmit={handleSubmit} className="login-form">
-                {error && <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>}
+                {error && (
+                <div className="error-message">
+                    <i className="fas fa-exclamation-circle"></i>
+                    <span>{error}</span>
+                </div>
+                )}
+                
                 <div className="form-group">
                 <div className="input-icon">
                     <i className="fas fa-user"></i>
@@ -53,6 +65,7 @@
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Username or Email"
                     required
+                    disabled={isLoading}
                 />
                 </div>
 
@@ -62,19 +75,21 @@
                 </div>
                 <input
                     id="password"
-                    type={showPassword ? "text" : "password"}
+                    type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Password"
                     required
+                    disabled={isLoading}
                 />
-                <button
+                {/* <button
                     type="button"
                     className="password-toggle"
                     onClick={() => setShowPassword(!showPassword)}
+                    disabled={isLoading}
                 >
                     <i className={showPassword ? "fas fa-eye-slash" : "fas fa-eye"}></i>
-                </button>
+                </button> */}
                 </div>
 
                 <div className="form-options">
@@ -83,6 +98,7 @@
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
+                    disabled={isLoading}
                     />
                     <span className="checkmark"></span>
                     Remember me
@@ -91,16 +107,28 @@
                 <a href="#" className="forgot-password">Forgot Password?</a>
                 </div>
 
-                <button type="submit" className="login-button">
-                <span>Login</span>
-                <i className="fas fa-arrow-right"></i>
+                <button 
+                type="submit" 
+                className={`login-button ${isLoading ? 'loading' : ''}`}
+                disabled={isLoading}
+                >
+                {isLoading ? (
+                    <>
+                    <div className="spinner"></div>
+                    <span>Logging in...</span>
+                    </>
+                ) : (
+                    <>
+                    <span>Login</span>
+                    <i className="fas fa-arrow-right"></i>
+                    </>
+                )}
                 </button>
 
                 <div className="divider">
-                </div>
-
                 <div className="signup-link">
                 Don't have an account? <a href="#">Sign up</a>
+                </div>
                 </div>
             </form>
             </div>
@@ -115,12 +143,12 @@
                 <i className="fas fa-shopping-cart"></i>
                 <span>Fresh Groceries</span>
                 </div>
-                <div className="feature">
-                <i className="fas fa-clock"></i>
+                {/* <div className="feature">
+                <i className="fas fa-truck"></i>
                 <span>Quick Delivery</span>
-                </div>
+                </div> */}
                 <div className="feature">
-                <i className="fas fa-star"></i>
+                <i className="fas fa-award"></i>
                 <span>Best Quality</span>
                 </div>
             </div>
@@ -128,6 +156,6 @@
         </div>
         </div>
     );
-    };
+};
 
-    export default LoginPage;
+export default LoginPage;

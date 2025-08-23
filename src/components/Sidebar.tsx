@@ -27,7 +27,6 @@
 
     const handleMenuClick = (pageId: string) => {
         setActivePage(pageId);
-        // Close sidebar on mobile after selection
         if (window.innerWidth <= 768) {
         setSidebarOpen(false);
         }

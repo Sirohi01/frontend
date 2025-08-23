@@ -1,4 +1,3 @@
-    // Color Variables - Modern Teal & Coral Theme
     $primary-color: #00D4AA;
     $primary-dark: #00B894;
     $primary-light: #55EFC4;
@@ -13,10 +12,9 @@
     $error-color: #E17055;
     $success-color: #00B894;
 
-    // Font imports
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
 
-    // Reset and base styles
     * {
     margin: 0;
     padding: 0;
@@ -26,6 +24,7 @@
     body {
     font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
+    background-color: $background-color;
     }
 
     .login-page-container {
@@ -167,6 +166,23 @@
     }
 
     .login-form {
+    .error-message {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px;
+        background-color: rgba($error-color, 0.1);
+        border: 1px solid rgba($error-color, 0.2);
+        border-radius: 8px;
+        color: $error-color;
+        margin-bottom: 20px;
+        font-size: 14px;
+        
+        i {
+        font-size: 16px;
+        }
+    }
+
     .form-group {
         position: relative;
         margin-bottom: 20px;
@@ -234,6 +250,12 @@
         &:hover {
             border-color: $primary-light;
         }
+
+        &:disabled {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
         }
 
         .password-toggle {
@@ -247,6 +269,7 @@
         cursor: pointer;
         font-size: 16px;
         padding: 5px;
+        transition: color 0.3s ease;
 
         @media (max-width: 480px) {
             right: 14px;
@@ -258,8 +281,13 @@
             font-size: 14px;
         }
 
-        &:hover {
+        &:hover:not(:disabled) {
             color: $primary-color;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
         }
         }
     }
@@ -308,6 +336,15 @@
             cursor: pointer;
             height: 0;
             width: 0;
+            
+            &:disabled {
+            cursor: not-allowed;
+            
+            & + .checkmark {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+            }
         }
 
         .checkmark {
@@ -368,7 +405,7 @@
             }
         }
 
-        &:hover .checkmark {
+        &:hover .checkmark:not(:disabled) {
             border-color: $primary-color;
         }
         }
@@ -378,6 +415,7 @@
         text-decoration: none;
         font-size: 14px;
         font-weight: 500;
+        transition: color 0.3s ease;
 
         @media (max-width: 480px) {
             font-size: 13px;
@@ -410,6 +448,7 @@
         align-items: center;
         gap: 10px;
         box-shadow: 0 6px 20px rgba(0, 212, 170, 0.3);
+        position: relative;
 
         @media (max-width: 480px) {
         padding: 14px;
@@ -423,22 +462,40 @@
         border-radius: 8px;
         }
 
-        &:hover {
+        &:hover:not(:disabled) {
         transform: translateY(-2px);
         box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
         background: linear-gradient(135deg, $primary-dark 0%, $primary-color 100%);
         }
 
-        &:active {
+        &:active:not(:disabled) {
         transform: translateY(0);
+        }
+
+        &:disabled {
+        cursor: not-allowed;
+        opacity: 0.7;
+        }
+
+        .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top: 2px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
         }
 
         i {
         transition: transform 0.3s ease;
         }
 
-        &:hover i {
+        &:hover:not(:disabled) i {
         transform: translateX(3px);
+        }
+
+        &.loading i {
+        display: none;
         }
     }
 
@@ -572,6 +629,7 @@
         color: $primary-color;
         text-decoration: none;
         font-weight: 600;
+        transition: color 0.3s ease;
 
         &:hover {
             text-decoration: underline;
@@ -583,7 +641,7 @@
 
     .login-image {
     flex: 1.2;
-    background: linear-gradient(135deg, rgba(255, 107, 53, 0.85) 0%, rgba(255, 167, 38, 0.85) 100%),
+    background: linear-gradient(135deg, rgba(0, 212, 170, 0.85) 0%, rgba(253, 121, 168, 0.85) 100%),
                 url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') center/cover;
     display: flex;
     justify-content: center;
@@ -616,7 +674,7 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 167, 38, 0.1) 100%);
+        background: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(253, 121, 168, 0.1) 100%);
         z-index: 1;
     }
 
@@ -730,7 +788,7 @@
     }
     }
 
-    // Animations
+
     @keyframes fadeIn {
     from {
         opacity: 0;
@@ -753,25 +811,17 @@
     }
     }
 
-    // Loading states
-    .login-button:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-    
-    &:hover {
-        transform: none;
-        box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
-    }
+    @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
     }
 
-    // Focus styles for accessibility
     input:focus-visible,
     button:focus-visible {
     outline: 2px solid $primary-color;
     outline-offset: 2px;
     }
 
-    // Print styles
     @media print {
     .login-page-container {
         display: block;
